@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marwa Omri - Graduation Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:linear-gradient(135deg,#faf7f2,#f5eae4,#fff);color:#5c5148;min-height:100vh}
+.opening-screen{position:fixed;inset:0;background:#faf7f2;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;transition:1s}
+.opening-screen h1{font-family:"Cormorant Garamond",serif;font-size:4rem;color:#b38b5d}
+.opening-screen p{margin:15px 0}
+.btn{padding:14px 28px;border:none;border-radius:40px;background:#b38b5d;color:white;cursor:pointer}
+.container{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:30px}
+.card{max-width:850px;width:100%;background:rgba(255,255,255,.75);padding:50px;border-radius:30px;box-shadow:0 10px 40px rgba(0,0,0,.08);text-align:center}
+h2{font-family:"Cormorant Garamond",serif;font-size:4rem;color:#8c6d4d}
+.name{font-family:"Cormorant Garamond",serif;font-size:2.5rem;margin:10px 0 25px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:35px 0}
+.box{background:#fff;padding:20px;border-radius:18px}
+.countdown{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.time{background:#fff;padding:15px;border-radius:15px;min-width:90px}
+.number{font-size:1.8rem;font-weight:bold;color:#b38b5d}
+.whatsapp-btn{display:inline-block;margin-top:30px;padding:16px 30px;background:#25D366;color:white;text-decoration:none;border-radius:50px;font-weight:bold}
+.footer{margin-top:30px}
+</style>
+</head>
+<body>
+
+<div id="welcomeScreen" class="opening-screen">
+<h1>Marwa Omri</h1>
+<p>You've received a special invitation ✨</p>
+<button id="openBtn" class="btn">Open Invitation 💌</button>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+<source src="swan-lake.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+<div class="card">
+
+<div>GRADUATION DAY ✨</div>
+<h2>Celebrating a Dream</h2>
+<div class="name">Marwa Omri</div>
+
+<p>
+Après des années d'efforts, d'apprentissage et de merveilleux souvenirs,
+j'ai le plaisir de vous inviter à célébrer ma remise de diplôme.
+</p>
+
+<div class="info">
+<div class="box"><b>📅 Date</b><br>18 Juin 2026</div>
+<div class="box"><b>🕒 Heure</b><br>14h45</div>
+<div class="box"><b>📍 Lieu</b><br>ISET Sfax</div>
+</div>
+
+<h3>⏳ Compte à rebours</h3>
+
+<div class="countdown">
+<div class="time"><div id="days" class="number">0</div>Jours</div>
+<div class="time"><div id="hours" class="number">0</div>Heures</div>
+<div class="time"><div id="minutes" class="number">0</div>Minutes</div>
+<div class="time"><div id="seconds" class="number">0</div>Secondes</div>
+</div>
+
+<a href="https://wa.me/21625093464?text=Bonjour%20Marwa%20✨%20Je%20confirme%20ma%20présence%20à%20ta%20remise%20de%20diplôme%20🎓"
+target="_blank" class="whatsapp-btn">
+💌 Je serai présente
+</a>
+
+<div class="footer">✨ Looking forward to celebrating with you ✨</div>
+
+</div>
+</div>
+
+<script>
+document.getElementById("openBtn").addEventListener("click",()=>{
+document.getElementById("bgMusic").play();
+const s=document.getElementById("welcomeScreen");
+s.style.opacity="0";
+setTimeout(()=>s.style.display="none",1000);
+});
+
+const targetDate=new Date("June 18, 2026 14:45:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const d=targetDate-now;
+document.getElementById("days").innerHTML=Math.floor(d/(1000*60*60*24));
+document.getElementById("hours").innerHTML=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+document.getElementById("minutes").innerHTML=Math.floor((d%(1000*60*60))/(1000*60));
+document.getElementById("seconds").innerHTML=Math.floor((d%(1000*60))/1000);
+},1000);
+</script>
+
+</body>
+</html>
